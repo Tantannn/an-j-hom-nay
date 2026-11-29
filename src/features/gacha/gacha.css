@@ -321,6 +321,35 @@
   font-weight: 600;
 }
 
+/* Primary action: maps when eating out, recipe when the dish is home-cookable */
+.food-card__link--recipe {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.food-card__links--cook-first .food-card__link--recipe {
+  order: -1;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.food-card__links--cook-first .food-card__link--maps {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* x10 cards: stack links, pin to card bottom so rows line up */
+.food-card--sm .food-card__links {
+  margin-top: auto;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.food-card--sm .food-card__link {
+  margin-top: 4px;
+  font-size: 0.8rem;
+}
+
 .food-card__new {
   position: absolute;
   top: -10px;

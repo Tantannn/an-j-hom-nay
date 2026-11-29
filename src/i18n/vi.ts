@@ -105,7 +105,9 @@ export const vi = {
     isNew: 'MỚI!',
     findNearby: 'Tìm quán gần đây',
     homeCook: 'Tự nấu được',
-    recipe: 'Xem cách nấu',
+    recipeVerb: { nau: 'nấu', lam: 'làm' },
+    recipe: (verb: string) => `Xem cách ${verb}`,
+    recipeQuery: (verb: string, name: string) => `cách ${verb} ${name}`,
     stars: (n: number) => `${n} sao`,
   },
   history: {

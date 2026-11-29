@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { vi } from '@/i18n'
 import { rankOf } from '@/features/gacha/services/gachaMath'
+import { mapsUrl, recipeVerbOf, youtubeSearchUrl } from '@/features/gacha/services/links'
 import type { Food } from '@/features/gacha/types'
 
 interface FoodCardProps {
@@ -10,12 +11,9 @@ interface FoodCardProps {
   index?: number
 }
 
-const mapsUrl = (name: string) => `https://www.google.com/maps/search/${encodeURIComponent(name)}`
-const recipeUrl = (name: string) =>
-  `https://www.youtube.com/results?search_query=${encodeURIComponent(`cách nấu ${name}`)}`
-
 export const FoodCard = ({ food, isNew, size, index = 0 }: FoodCardProps) => {
   const stars = rankOf(food.rarity) + 1
+  const verb = vi.result.recipeVerb[recipeVerbOf(food.category)]
   const style = { '--i': index } as CSSProperties
 
   return (
@@ -33,21 +31,20 @@ export const FoodCard = ({ food, isNew, size, index = 0 }: FoodCardProps) => {
         {vi.category[food.category]}
       </p>
       {food.homeCook && <span className="food-card__home-cook">🍳 {vi.result.homeCook}</span>}
-      {size === 'lg' && (
-        <>
-          <p className="food-card__desc">{food.desc}</p>
-          <div className="food-card__links">
-            <a className="food-card__link" href={mapsUrl(food.name)} target="_blank" rel="noreferrer">
-              📍 {vi.result.findNearby}
-            </a>
-            {food.homeCook && (
-              <a className="food-card__link" href={recipeUrl(food.name)} target="_blank" rel="noreferrer">
-                👩‍🍳 {vi.result.recipe}
-              </a>
-            )}
-          </div>
-        </>
-      )}
+      {size === 'lg' && <p className="food-card__desc">{food.desc}</p>}
+      <div className={`food-card__links ${food.homeCook ? 'food-card__links--cook-first' : ''}`}>
+        <a className="food-card__link food-card__link--maps" href={mapsUrl(food.name)} target="_blank" rel="noreferrer">
+          📍 {vi.result.findNearby}
+        </a>
+        <a
+          className="food-card__link food-card__link--recipe"
+          href={youtubeSearchUrl(vi.result.recipeQuery(verb, food.name))}
+          target="_blank"
+          rel="noreferrer"
+        >
+          👩‍🍳 {vi.result.recipe(verb)}
+        </a>
+      </div>
     </article>
   )
 }

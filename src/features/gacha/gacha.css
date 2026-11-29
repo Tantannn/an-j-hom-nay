@@ -1,0 +1,455 @@
+.gacha {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rarity--thuong { --rarity: var(--rarity-thuong); }
+.rarity--hiem { --rarity: var(--rarity-hiem); }
+.rarity--su-thi { --rarity: var(--rarity-su-thi); }
+.rarity--huyen-thoai { --rarity: var(--rarity-huyen-thoai); }
+
+/* Filter */
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+
+.filter-bar__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.filter-bar__count {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Machine cabinet */
+.machine {
+  background: linear-gradient(180deg, var(--red) 0%, var(--red-deep) 100%);
+  border: 6px solid var(--gold);
+  border-radius: 28px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow), inset 0 0 0 3px var(--red-deep);
+}
+
+.machine__marquee {
+  text-align: center;
+}
+
+.machine__lights {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px 8px;
+}
+
+.machine__light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.machine__title {
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  font-size: clamp(0.9rem, 3vw, 1.2rem);
+}
+
+.machine__window {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 4px solid var(--gold);
+  box-shadow: inset 0 6px 18px rgb(0 0 0 / 0.18);
+  overflow: hidden;
+}
+
+.machine__empty {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  text-align: center;
+}
+
+/* Reel */
+.reel {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  text-align: center;
+}
+
+.reel__emoji {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.reel__name {
+  font-size: clamp(1.3rem, 4.5vw, 2rem);
+  font-weight: 800;
+}
+
+.reel__hint,
+.reel__rarity {
+  color: var(--text-muted);
+}
+
+.reel--done {
+  background: radial-gradient(circle, color-mix(in srgb, var(--rarity) 22%, transparent), transparent 70%);
+}
+
+.reel--done .reel__rarity {
+  color: var(--rarity);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Controls */
+.pull-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pull-controls__buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pull-controls__hint {
+  color: var(--gold-soft);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  background: rgb(0 0 0 / 0.22);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--on-red);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  align-items: center;
+}
+
+.stat dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stat dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.meter {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold) calc(var(--fill) * 100%), rgb(255 255 255 / 0.18) 0);
+}
+
+.meter--collection {
+  background: linear-gradient(90deg, var(--rarity-thuong) calc(var(--fill) * 100%), rgb(255 255 255 / 0.18) 0);
+}
+
+.stat__hint {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+/* Results */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.results__title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.results__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.food-card {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--rarity);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  box-shadow: var(--shadow);
+}
+
+.food-card--lg {
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px;
+  gap: 8px;
+}
+
+.food-card.rarity--huyen-thoai {
+  background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--rarity) 18%, var(--surface)));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rarity) 35%, transparent), 0 0 28px var(--rarity);
+}
+
+.food-card__emoji {
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+.food-card--lg .food-card__emoji {
+  font-size: 5rem;
+}
+
+.food-card__rarity {
+  color: var(--rarity);
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.food-card__name {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.food-card--lg .food-card__name {
+  font-size: 1.8rem;
+}
+
+.food-card__meta {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.food-card__desc {
+  margin-top: 4px;
+}
+
+.food-card__home-cook {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.food-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+}
+
+.reel-trail {
+  list-style: none;
+  margin: 0 0 4px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.reel-trail__step {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--on-red);
+}
+
+.reel-trail__step + .reel-trail__step::before {
+  content: '› ';
+}
+
+.reel-trail__step--rolling {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px dashed var(--border);
+}
+
+.food-card__link {
+  margin-top: 8px;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.food-card__new {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  background: var(--red);
+  color: var(--on-red);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  transform: rotate(8deg);
+}
+
+/* History */
+.history {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.history__summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.history__empty {
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+.history__list {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border-left: 4px solid var(--rarity);
+}
+
+.history__name {
+  font-weight: 600;
+}
+
+.history__rarity {
+  color: var(--rarity);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.history__time {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 520px) {
+  .pull-controls__buttons,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .history__item {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .history__time {
+    display: none;
+  }
+}
+
+/* Motion — only for users who haven't asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .machine--spinning .machine__light {
+    animation: blink 0.4s steps(2) infinite;
+  }
+
+  .machine__light:nth-child(even) {
+    animation-delay: 0.2s;
+  }
+
+  .reel--spinning .reel__emoji {
+    animation: shake 0.16s linear infinite;
+  }
+
+  .reel--done .reel__emoji {
+    animation: pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+
+  .food-card {
+    animation: reveal 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+
+  .food-card.rarity--huyen-thoai {
+    animation: reveal 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards, glow 1.8s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * 90ms), 0s;
+  }
+}
+
+@keyframes blink {
+  50% { background: var(--gold); box-shadow: 0 0 14px var(--gold); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateY(-6px) rotate(-6deg); }
+  50% { transform: translateY(6px) rotate(6deg); }
+}
+
+@keyframes pop {
+  from { transform: scale(0.3); opacity: 0; }
+}
+
+@keyframes reveal {
+  from { transform: translateY(16px) scale(0.85); opacity: 0; }
+}
+
+@keyframes glow {
+  to { box-shadow: 0 0 0 3px color-mix(in srgb, var(--rarity) 50%, transparent), 0 0 44px var(--rarity); }
+}

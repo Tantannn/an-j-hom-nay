@@ -1,0 +1,28 @@
+import { defineFoods } from './define'
+
+export const LAU = defineFoods('lau', [
+  ['Lẩu bò', '🐄', 'toan-quoc', 'thuong', 'Lẩu xương bò thơm sả, bò viên, gân, nhúng rau ngập nồi.'],
+  ['Lẩu gà', '🐔', 'toan-quoc', 'thuong', 'Gà ta chặt miếng, nấm, măng, nước lẩu ngọt thanh.'],
+  ['Lẩu ếch', '🐸', 'bac', 'thuong', 'Ếch đồng om chuối đậu hoặc măng cay, thịt ếch chắc ngọt.'],
+  ['Lẩu thái', '🌶️', 'toan-quoc', 'thuong', 'Nước lẩu chua cay sả tắc kiểu Việt, hải sản và bò nhúng.'],
+  ['Lẩu nấm', '🍄', 'toan-quoc', 'thuong', 'Nước dùng rau củ, đủ loại nấm tươi — thanh đạm mà ngọt.'],
+  ['Lẩu cá', '🐟', 'toan-quoc', 'thuong', 'Cá tươi nấu chua cay với cà chua, dứa, thì là.'],
+  ['Lẩu tôm chua cay', '🦐', 'toan-quoc', 'thuong', 'Tôm tươi, nước lẩu chua cay, nhúng rau muống, bún.'],
+  ['Bò nhúng giấm', '🥩', 'nam', 'thuong', 'Bò thái mỏng nhúng nồi giấm dừa, cuốn bánh tráng rau sống.'],
+  ['Lẩu riêu cua bắp bò', '🦀', 'bac', 'hiem', 'Riêu cua đồng béo, bắp bò giòn, đậu rán, chuối xanh.'],
+  ['Lẩu hải sản', '🦐', 'toan-quoc', 'hiem', 'Tôm, mực, nghêu, cá trong nồi lẩu chua cay.'],
+  ['Lẩu dê', '🐐', 'toan-quoc', 'hiem', 'Lẩu dê thuốc bắc, chao, rau cải — quây quần ngày mưa.'],
+  ['Lẩu cá kèo', '🐟', 'nam', 'hiem', 'Cá kèo bơi trong lẩu chua lá giang, ăn với rau đắng.'],
+  ['Lẩu gà lá é', '🐔', 'trung', 'hiem', 'Gà ta, măng chua, lá é thơm the — đặc sản Đà Lạt se lạnh.'],
+  ['Lẩu vịt nấu chao', '🦆', 'nam', 'hiem', 'Vịt nấu chao béo bùi, khoai môn, rau muống.'],
+  ['Lẩu gà ớt hiểm', '🌶️', 'nam', 'hiem', 'Gà ta nấu ớt hiểm cay xé, thơm lá chanh.'],
+  ['Lẩu cua đồng', '🦀', 'bac', 'hiem', 'Riêu cua đồng gạch vàng, rau đồng đủ loại.'],
+  ['Lẩu lòng bò', '🫕', 'toan-quoc', 'hiem', 'Lòng bò, sách, gân giòn sần sật nhúng nước lẩu thơm.'],
+  ['Lẩu cháo', '🥣', 'toan-quoc', 'hiem', 'Nồi cháo sôi nhúng hải sản, gà — vừa lẩu vừa cháo.'],
+  ['Lẩu cá linh bông điên điển', '🌼', 'nam', 'su-thi', 'Món mùa nước nổi miền Tây: cá linh non, bông điên điển vàng.'],
+  ['Lẩu mắm', '🍲', 'nam', 'su-thi', 'Mắm cá linh, cá sặc, rau đồng đủ loại — tinh hoa miền Tây.'],
+  ['Lẩu cá đuối', '🐟', 'nam', 'su-thi', 'Cá đuối sụn giòn, lẩu chua măng — đặc sản Vũng Tàu.'],
+  ['Lẩu cá tầm', '🐟', 'trung', 'su-thi', 'Cá tầm Sa Pa, Đà Lạt thịt chắc sụn giòn, nấu chua măng.'],
+  ['Lẩu hươu', '🦌', 'trung', 'huyen-thoai', 'Lẩu thịt hươu thuốc bắc — đặc sản hiếm ở Nghệ An, Hà Tĩnh.'],
+  ['Lẩu bề bề', '🦐', 'bac', 'hiem', 'Bề bề (tôm tít) nhúng lẩu chua, thịt ngọt chắc — Hải Phòng, Quảng Ninh.'],
+])

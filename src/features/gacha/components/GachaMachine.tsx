@@ -1,0 +1,67 @@
+import { vi } from '@/i18n'
+import { DishBrowser } from '@/features/gacha/components/browser'
+import { FilterBar } from '@/features/gacha/components/FilterBar'
+import { HistoryPanel } from '@/features/gacha/components/HistoryPanel'
+import { PullControls } from '@/features/gacha/components/PullControls'
+import { Reel } from '@/features/gacha/components/reel'
+import { ResultGrid } from '@/features/gacha/components/ResultGrid'
+import { FOODS } from '@/features/gacha/data'
+import { useFoodFilter } from '@/features/gacha/hooks/useFoodFilter'
+import { useGacha } from '@/features/gacha/hooks/useGacha'
+import { countByCategory, filterFoods, normalizeFilter } from '@/features/gacha/services/filter'
+import '@/features/gacha/gacha.css'
+
+const LIGHTS = Array.from({ length: 14 }, (_, i) => i)
+
+export const GachaMachine = () => {
+  const { filter: rawFilter, setFilter } = useFoodFilter()
+  // URL có thể chứa loại món không còn món nào sau khi đổi ẩm thực — chuẩn hoá mỗi lần.
+  const filter = normalizeFilter(FOODS, rawFilter)
+  const pool = filterFoods(FOODS, filter)
+  const categoryCounts = countByCategory(FOODS, filter)
+  const gacha = useGacha(pool)
+
+  return (
+    <div className="gacha">
+      <FilterBar
+        filter={filter}
+        categoryCounts={categoryCounts}
+        poolSize={pool.length}
+        disabled={gacha.spinning}
+        onChange={(next) => setFilter(normalizeFilter(FOODS, next))}
+      >
+        <DishBrowser pool={pool} collected={gacha.collected} />
+      </FilterBar>
+
+      <section className={`machine ${gacha.spinning ? 'machine--spinning' : ''}`} aria-label={vi.machine.label}>
+        <div className="machine__marquee">
+          <div className="machine__lights" aria-hidden="true">
+            {LIGHTS.map((i) => (
+              <span key={i} className="machine__light" />
+            ))}
+          </div>
+          <p className="machine__title">{vi.machine.marquee}</p>
+        </div>
+        <div className="machine__window">
+          <Reel pool={pool} target={gacha.target} results={gacha.results} />
+        </div>
+        {pool.length === 0 ? (
+          <p className="machine__empty" role="alert">
+            {vi.machine.empty}
+          </p>
+        ) : (
+          <PullControls
+            pity={gacha.pity}
+            collectedCount={gacha.collected.length}
+            totalCount={FOODS.length}
+            disabled={gacha.spinning}
+            onSpin={gacha.spin}
+          />
+        )}
+      </section>
+
+      <ResultGrid results={gacha.results} />
+      <HistoryPanel history={gacha.history} onReset={gacha.reset} />
+    </div>
+  )
+}

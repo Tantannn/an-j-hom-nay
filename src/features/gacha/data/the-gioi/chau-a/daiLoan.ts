@@ -1,0 +1,27 @@
+import { defineForeign } from '@/features/gacha/data/the-gioi/define'
+
+export const DAI_LOAN = defineForeign('dai-loan', [
+  ['Trà sữa trân châu Đài Loan', '🧋', 'do-uong', 'thuong', 'Nơi khai sinh trà sữa trân châu: trà đậm, trân châu đường đen dẻo.'],
+  ['Sữa tươi trân châu đường đen', '🥛', 'do-uong', 'thuong', 'Sữa tươi lạnh với trân châu nấu đường đen, vân hổ đẹp mắt.'],
+  ['Gà rán Đài Loan', '🍗', 'an-vat', 'thuong', 'Miếng gà phi lê to bản chiên giòn, rắc bột ớt muối tiêu.'],
+  ['Mì bò Đài Loan', '🍜', 'bun-pho', 'thuong', 'Bò hầm mềm nhừ, nước dùng đậm vị hồi quế, mì sợi to.'],
+  ['Cơm thịt băm Lu Rou Fan', '🍚', 'com-chao', 'thuong', 'Thịt ba chỉ băm kho xì dầu ngũ vị rưới lên cơm nóng.'],
+  ['Bánh bao kẹp Gua Bao', '🥪', 'banh', 'hiem', 'Bánh bao xẻ kẹp thịt kho, cải chua, đậu phộng, rau mùi.'],
+  ['Đậu phụ thối', '🧀', 'an-vat', 'su-thi', 'Đậu phụ lên men chiên giòn — mùi "khó quên", vị lại gây nghiện.'],
+  ['Trứng gà nướng', '🧇', 'an-vat', 'thuong', 'Bánh trứng nướng khuôn hình viên nhỏ, giòn thơm.'],
+  ['Kem đá bào xoài', '🥭', 'trang-mieng', 'hiem', 'Núi đá bào sữa phủ xoài tươi, kem xoài, sốt sữa đặc.'],
+  ['Bánh dứa Đài Loan', '🍍', 'trang-mieng', 'hiem', 'Bánh bơ giòn tan nhân mứt dứa chua ngọt — quà Đài Bắc.'],
+  ['Gà ba chén', '🐔', 'mon-com', 'hiem', 'Gà om dầu mè, rượu, xì dầu cùng húng quế Đài Loan.'],
+  ['Xúc xích Đài Loan', '🌭', 'an-vat', 'thuong', 'Xúc xích ngọt nướng than, ăn kèm tỏi sống.'],
+  ['Mì Đảm Tử Đài Nam', '🍜', 'bun-pho', 'hiem', 'Bát mì nhỏ nước dùng tôm, thịt băm, một con tôm — món gánh của Đài Nam.'],
+  ['Cơm gà tây Gia Nghĩa', '🍚', 'com-chao', 'hiem', 'Cơm trắng rưới mỡ hành, gà tây xé sợi — đặc sản Gia Nghĩa.'],
+  ['Cháo bụng cá sữa', '🐟', 'com-chao', 'hiem', 'Cháo loãng với bụng cá sữa béo mềm — bữa sáng Đài Nam.'],
+  ['Bánh quan tài Đài Nam', '⚰️', 'an-vat', 'su-thi', 'Bánh mì chiên khoét ruột đổ súp kem gà hải sản, đậy nắp như quan tài.'],
+  ['Bánh tôm trăng', '🌕', 'an-vat', 'hiem', 'Tôm xay kẹp giữa hai lớp bánh tráng chiên giòn tròn như trăng.'],
+  ['Đậu phụ nhồi A Cấp Đạm Thủy', '🧆', 'an-vat', 'su-thi', 'Đậu phụ chiên nhồi miến, bịt chả cá, rưới sốt — đặc sản Đạm Thủy.'],
+  ['Súp mực Hoa Chi Canh', '🦑', 'an-vat', 'thuong', 'Mực giòn trong súp sánh chua ngọt — món chợ đêm.'],
+  ['Bánh chén Uyển Quả', '🍮', 'banh', 'hiem', 'Bánh gạo hấp trong chén nhân thịt, nấm, trứng muối, chấm sốt ngọt.'],
+  ['Canh Tứ Thần', '🍲', 'mon-com', 'hiem', 'Canh lòng heo hầm hạt sen, khiếm thực, hoài sơn, phục linh.'],
+  ['Vịt đương quy', '🦆', 'mon-com', 'hiem', 'Vịt hầm đương quy thơm thuốc bắc, ăn với miến — món mùa đông.'],
+  ['Chân giò Vạn Loan', '🐖', 'mon-man', 'su-thi', 'Chân giò luộc rồi ướp thảo mộc thái lát, chấm tỏi — Bình Đông.'],
+])

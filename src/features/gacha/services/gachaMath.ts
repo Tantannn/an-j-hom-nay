@@ -28,6 +28,7 @@ export const rollRarity = (available: readonly Rarity[], rng: Rng): Rarity => {
  * Quay `count` lần: châu lục → quốc gia → vùng miền → loại món → độ hiếm → món. Pity tăng mỗi lần
  * không ra độ hiếm cao nhất của máy, chạm PITY_LIMIT thì chắc chắn ra. Quay ≥ MULTI_PULL: lần cuối chắc
  * chắn ≥ MULTI_GUARANTEE nếu cả lượt toàn đồ thường. Khi bị ép độ hiếm, các bước chỉ chọn trong món đủ hiếm.
+ * Không lặp món trong một lượt; chỉ cho trùng khi nguồn đã hết món chưa ra.
  */
 export const pull = (pool: readonly Food[], count: number, pity: number, rng: Rng): PullResult | null => {
   const available = availableRarities(pool)
@@ -47,7 +48,8 @@ export const pull = (pool: readonly Food[], count: number, pity: number, rng: Rn
       : needFloor
         ? pool.filter((f) => rankOf(f.rarity) >= rankOf(guaranteeFloor))
         : pool
-    const candidates = pickPath(source, rng)
+    const unseen = source.filter((f) => !foods.includes(f))
+    const candidates = pickPath(unseen.length > 0 ? unseen : source, rng)
     const rarity = forced ? top : rollRarity(availableRarities(candidates), rng)
     foods.push(pickOne(candidates.filter((f) => f.rarity === rarity), rng))
     bestRank = Math.max(bestRank, rankOf(rarity))

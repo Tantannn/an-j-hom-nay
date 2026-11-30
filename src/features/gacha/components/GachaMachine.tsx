@@ -2,7 +2,7 @@ import { vi } from '@/i18n'
 import { DishBrowser } from '@/features/gacha/components/browser'
 import { FilterBar } from '@/features/gacha/components/FilterBar'
 import { HistoryPanel } from '@/features/gacha/components/HistoryPanel'
-import { PullControls } from '@/features/gacha/components/PullControls'
+import { Lever, PullControls, SoundToggle } from '@/features/gacha/components/controls'
 import { Reel } from '@/features/gacha/components/reel'
 import { ResultGrid } from '@/features/gacha/components/ResultGrid'
 import { FOODS } from '@/features/gacha/data'
@@ -41,9 +41,13 @@ export const GachaMachine = () => {
             ))}
           </div>
           <p className="machine__title">{vi.machine.marquee}</p>
+          <SoundToggle />
         </div>
-        <div className="machine__window">
-          <Reel pool={pool} target={gacha.target} results={gacha.results} />
+        <div className="machine__body">
+          <div className="machine__window">
+            <Reel pool={pool} target={gacha.target} results={gacha.results} />
+          </div>
+          <Lever disabled={gacha.spinning || pool.length === 0} onPull={() => gacha.spin(1)} />
         </div>
         {pool.length === 0 ? (
           <p className="machine__empty" role="alert">

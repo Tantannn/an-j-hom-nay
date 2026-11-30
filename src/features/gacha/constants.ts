@@ -17,10 +17,18 @@ export const MULTI_PULL = 10
 export const MULTI_GUARANTEE: Rarity = 'hiem'
 
 /** Tổng thời gian quay, chia đều cho các bước cần quay (châu lục → quốc gia → vùng miền → loại món) + món. */
-export const SPIN_MS = 2700
-export const REEL_TICK_MS = 80
+export const SPIN_MS = 3600
+/** Số mục trên mỗi dải cuộn (mục cuối là đích). */
+export const REEL_STRIP_LENGTH = 16
 export const HISTORY_LIMIT = 60
 export const SAVE_KEY = 'an-gi-hom-nay:v1'
+export const SOUND_MUTED_KEY = 'an-gi-hom-nay:muted'
+
+/** Độ hiếm được "ăn mừng": máy rung + loé sáng; riêng CONFETTI_RARITY có thêm pháo giấy. */
+export const CELEBRATE_RARITIES: readonly Rarity[] = ['su-thi', 'huyen-thoai']
+export const CONFETTI_RARITY: Rarity = 'huyen-thoai'
+/** Tiếng tick gần nhau hơn mức này bị gộp (đầu dải quay rất nhanh). */
+export const TICK_MIN_GAP_MS = 35
 
 /** Chip vùng miền; món "khắp ba miền" tự khớp mọi lựa chọn nên không có chip riêng. */
 export const REGION_CHOICES: readonly Region[] = ['bac', 'trung', 'nam']

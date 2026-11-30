@@ -27,8 +27,7 @@ export const FoodCard = ({ food, isNew, size, index = 0 }: FoodCardProps) => {
       </p>
       <h3 className="food-card__name">{food.name}</h3>
       <p className="food-card__meta">
-        {food.country === 'viet-nam' ? vi.region[food.region] : vi.country[food.country]} ·{' '}
-        {vi.category[food.category]}
+        {food.country === 'viet-nam' ? vi.region[food.region] : vi.country[food.country]} · {vi.category[food.category]}
       </p>
       {food.homeCook && <span className="food-card__home-cook">🍳 {vi.result.homeCook}</span>}
       {size === 'lg' && <p className="food-card__desc">{food.desc}</p>}

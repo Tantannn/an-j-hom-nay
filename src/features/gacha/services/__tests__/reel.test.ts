@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { reelFrame } from '@/features/gacha/services/reel'
+import { buildStrips, stripAt, tickOffsets } from '@/features/gacha/services/reel'
 import type { Food } from '@/features/gacha/types'
 
 const base = { emoji: '🍜', category: 'bun-pho', rarity: 'thuong', desc: '', homeCook: false } as const
@@ -9,32 +9,58 @@ const SUSHI: Food = { ...base, id: 'sushi', name: 'Sushi', country: 'nhat-ban', 
 const CEVICHE: Food = { ...base, id: 'ceviche', name: 'Ceviche', country: 'peru' }
 const POOL = [PHO, RAMEN, SUSHI, CEVICHE]
 const first = () => 0
-// SUSHI: châu lục (Á/Mỹ), quốc gia (VN/Nhật), loại món (bún/cơm) → 3 bước + món = 4 khung giờ.
+// SUSHI: châu lục (Á/Mỹ), quốc gia (VN/Nhật), loại món (bún/cơm) → 3 dải bước + 1 dải món.
 
-describe('reelFrame', () => {
-  it('khung 1: quay châu lục', () => {
-    expect(reelFrame(POOL, SUSHI, 0, 400, first)).toEqual({
-      stage: 'step', locked: [], rolling: { kind: 'continent', value: 'chau-a' },
-    })
+describe('buildStrips', () => {
+  const strips = buildStrips(POOL, SUSHI, 6, first)
+
+  it('một dải cho mỗi bước cần quay, cuối là dải món', () => {
+    expect(strips.map((s) => (s.stage === 'step' ? s.items[0].kind : 'dish'))).toEqual([
+      'continent',
+      'country',
+      'category',
+      'dish',
+    ])
   })
-  it('khung 2: châu lục đã chốt, quay quốc gia', () => {
-    expect(reelFrame(POOL, SUSHI, 150, 400, first)).toEqual({
-      stage: 'step',
-      locked: [{ kind: 'continent', value: 'chau-a' }],
-      rolling: { kind: 'country', value: 'viet-nam' },
-    })
+  it('mỗi dải đủ dài và dừng ở giá trị đích', () => {
+    expect(strips.every((s) => s.items.length === 6)).toBe(true)
+    expect(strips.map((s) => s.items.at(-1))).toEqual([
+      { kind: 'continent', value: 'chau-a' },
+      { kind: 'country', value: 'nhat-ban' },
+      { kind: 'category', value: 'com-chao' },
+      SUSHI,
+    ])
   })
-  it('khung 3: quay loại món trong quốc gia đã chốt (món nước ngoài không có vùng miền)', () => {
-    const frame = reelFrame(POOL, SUSHI, 250, 400, first)
-    expect(frame.stage === 'step' && frame.rolling.kind).toBe('category')
-  })
-  it('khung cuối: chỉ quay món khớp mọi bước đã chốt', () => {
-    const frame = reelFrame(POOL, SUSHI, 390, 400, () => 0.99)
-    expect(frame).toMatchObject({ stage: 'dish', food: SUSHI })
+  it('dải món chỉ chứa món khớp mọi bước', () => {
+    expect(strips[3].items).toEqual(Array(6).fill(SUSHI))
   })
   it('bỏ qua bước 1 lựa chọn: chỉ có món Việt thì không quay châu lục/quốc gia', () => {
     const pool = [PHO, { ...PHO, id: 'com', category: 'com-chao' as const }]
-    const frame = reelFrame(pool, PHO, 0, 400, first)
-    expect(frame.stage === 'step' && frame.rolling.kind).toBe('category')
+    const kinds = buildStrips(pool, PHO, 4, first).map((s) => (s.stage === 'step' ? s.items[0].kind : 'dish'))
+    expect(kinds).toEqual(['category', 'dish'])
+  })
+})
+
+describe('stripAt', () => {
+  it('chia đều thời gian và không vượt dải cuối', () => {
+    expect(stripAt(0, 400, 4)).toBe(0)
+    expect(stripAt(150, 400, 4)).toBe(1)
+    expect(stripAt(399, 400, 4)).toBe(3)
+    expect(stripAt(9999, 400, 4)).toBe(3)
+  })
+})
+
+describe('tickOffsets', () => {
+  it('kết thúc đúng lúc dải dừng, tăng dần và chậm dần', () => {
+    const t = tickOffsets(14, 900, 0)
+    expect(t).toHaveLength(14)
+    expect(t.at(-1)).toBeCloseTo(900)
+    const gaps = t.slice(1).map((v, i) => v - t[i])
+    expect(gaps.every((g, i) => i === 0 || g >= gaps[i - 1])).toBe(true)
+  })
+  it('gộp tick quá sát nhau', () => {
+    const t = tickOffsets(14, 900, 35)
+    expect(t.length).toBeLessThan(14)
+    expect(t.slice(1).every((v, i) => v - t[i] >= 35)).toBe(true)
   })
 })

@@ -47,7 +47,106 @@
 }
 
 .machine__marquee {
+  position: relative;
   text-align: center;
+}
+
+.sound-toggle {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sound-toggle:focus-visible,
+.lever:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.machine__body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Cần gạt nhìn chính diện: trục ở đế, núm kéo xuống tiến về phía người xem
+   nên thanh ngắn lại (--knob-y → --pivot) và núm to dần. --pull 0..1. */
+.lever {
+  --travel: 72px;
+  --pivot: 128px;
+  --knob-y: calc(26px + var(--pull) * var(--travel));
+  position: relative;
+  width: 48px;
+  height: 160px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lever:disabled {
+  cursor: not-allowed;
+}
+
+.lever--dragging {
+  cursor: grabbing;
+}
+
+.lever__base {
+  position: absolute;
+  left: 50%;
+  top: var(--pivot);
+  width: 30px;
+  height: 30px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--red), var(--red-deep) 70%);
+  box-shadow: inset 0 -3px 6px color-mix(in srgb, var(--red-deep) 80%, transparent);
+}
+
+.lever__rod {
+  position: absolute;
+  left: 50%;
+  top: var(--knob-y);
+  width: 8px;
+  height: calc(var(--pivot) - var(--knob-y));
+  translate: -50% 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--text-muted), var(--surface) 45%, var(--text-muted));
+}
+
+.lever__knob {
+  position: absolute;
+  left: 50%;
+  top: var(--knob-y);
+  width: 32px;
+  height: 32px;
+  translate: -50% -50%;
+  scale: calc(1 + var(--pull) * 0.3);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-soft) 0 12%, var(--red) 45%, var(--red-deep));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--red-deep) 55%, transparent);
+}
+
+.lever:not(:disabled):hover .lever__knob {
+  filter: brightness(1.1);
+}
+
+.lever:not(.lever--dragging) :is(.lever__rod, .lever__knob) {
+  transition:
+    top 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
+    height 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
+    scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
 .machine__lights {
@@ -65,6 +164,8 @@
 }
 
 .machine__title {
+  /* Chừa chỗ cho nút âm thanh ở góc phải. */
+  padding-inline: 32px;
   color: var(--gold);
   font-weight: 800;
   letter-spacing: 0.18em;
@@ -87,23 +188,32 @@
 }
 
 /* Reel */
+/* Chiều cao cố định cho mọi trạng thái (chờ / quay / kết quả) để máy không co giãn.
+   Dải bước nằm tuyệt đối ở phần đệm trên, 1 dòng. Cao = đệm trên + dải quay 168px + đệm dưới. */
 .reel {
-  min-height: 210px;
+  --trail-space: 48px;
+  position: relative;
+  height: 240px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 20px;
+  padding: var(--trail-space) 16px 12px;
+  overflow: hidden;
   text-align: center;
 }
 
 .reel__emoji {
-  font-size: 4.5rem;
+  font-size: 3.5rem;
   line-height: 1;
 }
 
 .reel__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font-size: clamp(1.3rem, 4.5vw, 2rem);
   font-weight: 800;
 }
@@ -122,6 +232,101 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+}
+
+/* Slot reel: dải phẳng cuộn dọc sau khung 3 hàng, mục đích dừng ở hàng giữa.
+   Track bắt đầu với mục 0 ở hàng trên, kết thúc dịch lên (n-2) hàng. */
+.reel-strip {
+  --row: 56px;
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: calc(var(--row) * 3);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+}
+
+/* Bóng trên/dưới gợi mặt trống cong. */
+.reel-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    color-mix(in srgb, var(--text) 18%, transparent),
+    transparent 35%,
+    transparent 65%,
+    color-mix(in srgb, var(--text) 18%, transparent)
+  );
+  pointer-events: none;
+}
+
+.reel-strip::after {
+  content: '';
+  position: absolute;
+  inset: var(--row) 0;
+  z-index: 1;
+  border-block: 2px solid var(--gold);
+  pointer-events: none;
+}
+
+.reel-strip__track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateY(calc(var(--row) * (2 - var(--n))));
+}
+
+.reel-strip__row {
+  height: var(--row);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: 12px;
+  font-size: clamp(1rem, 3.6vw, 1.35rem);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Tên dài bị cắt "…" thay vì tràn khỏi khung; tên đầy đủ hiện ở kết quả. */
+.reel-strip__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reel-strip__emoji {
+  flex-shrink: 0;
+  font-size: 2rem;
+}
+
+/* Pháo giấy: mỗi mảnh lệch vị trí/độ trễ/màu theo --i. */
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti__piece {
+  position: absolute;
+  top: -12px;
+  left: calc(mod(var(--i) * 37, 100) * 1%);
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0;
+}
+
+.confetti__piece:nth-child(3n) {
+  background: var(--red);
+}
+
+.confetti__piece:nth-child(3n + 1) {
+  background: var(--rarity-su-thi);
 }
 
 /* Controls */
@@ -287,16 +492,22 @@
 }
 
 .reel-trail {
+  position: absolute;
+  top: 12px;
+  inset-inline: 12px;
+  overflow: hidden;
   list-style: none;
-  margin: 0 0 4px;
+  margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
+  justify-content: safe center;
   gap: 6px;
 }
 
 .reel-trail__step {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 0.85rem;
   font-weight: 600;
   padding: 3px 12px;
@@ -431,6 +642,62 @@
   .history__time {
     display: none;
   }
+
+  /* Máy: viền/đệm mỏng hơn để khung quay rộng nhất có thể. */
+  .machine {
+    border-width: 4px;
+    border-radius: 20px;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .machine__body {
+    gap: 6px;
+  }
+
+  .machine__window {
+    border-width: 3px;
+  }
+
+  .lever {
+    width: 36px;
+  }
+
+  .lever__knob {
+    width: 28px;
+    height: 28px;
+  }
+
+  .lever__base {
+    width: 24px;
+    height: 24px;
+  }
+
+  .reel {
+    --trail-space: 42px;
+    height: 226px;
+    padding-inline: 8px;
+  }
+
+  /* Chỉ giữ 2 bước gần nhất để dải bước luôn vừa một dòng. */
+  .reel-trail__step:nth-last-child(n + 3) {
+    display: none;
+  }
+
+  .reel-trail__step {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+  }
+
+  .reel-strip__row {
+    gap: 6px;
+    padding-inline: 6px;
+    font-size: 1rem;
+  }
+
+  .reel-strip__emoji {
+    font-size: 1.5rem;
+  }
 }
 
 /* Motion — only for users who haven't asked for reduced motion. */
@@ -443,8 +710,22 @@
     animation-delay: 0.2s;
   }
 
-  .reel--spinning .reel__emoji {
-    animation: shake 0.16s linear infinite;
+  .reel-strip__track {
+    /* easeOutCubic — tickOffsets() giả định đúng đường cong này. */
+    animation: reel-roll var(--duration) cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+
+  .reel--tease {
+    animation: tease 0.12s linear infinite;
+  }
+
+  .reel--celebrate {
+    animation: flash 0.7s ease-out;
+  }
+
+  .confetti__piece {
+    animation: confetti-fall 1.6s cubic-bezier(0.25, 0.6, 0.4, 1) forwards;
+    animation-delay: calc(mod(var(--i) * 53, 400) * 1ms);
   }
 
   .reel--done .reel__emoji {
@@ -466,9 +747,24 @@
   50% { background: var(--gold); box-shadow: 0 0 14px var(--gold); }
 }
 
-@keyframes shake {
-  0%, 100% { transform: translateY(-6px) rotate(-6deg); }
-  50% { transform: translateY(6px) rotate(6deg); }
+@keyframes reel-roll {
+  from { transform: translateY(0); filter: blur(2px); }
+  70% { filter: blur(0); }
+}
+
+
+@keyframes tease {
+  0%, 100% { transform: translateX(-3px) rotate(-0.5deg); box-shadow: inset 0 0 24px var(--rarity-su-thi); }
+  50% { transform: translateX(3px) rotate(0.5deg); }
+}
+
+@keyframes flash {
+  from { box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--gold-soft) 85%, transparent); }
+}
+
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translateY(0) rotate(0); }
+  100% { opacity: 0; transform: translateY(240px) rotate(calc(mod(var(--i) * 97, 720) * 1deg)); }
 }
 
 @keyframes pop {
@@ -481,4 +777,10 @@
 
 @keyframes glow {
   to { box-shadow: 0 0 0 3px color-mix(in srgb, var(--rarity) 50%, transparent), 0 0 44px var(--rarity); }
+}
+
+.filter-bar__selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
 }

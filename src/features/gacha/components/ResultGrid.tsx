@@ -12,9 +12,7 @@ export function ResultGrid({ results }: ResultGridProps) {
 
   return (
     <section className="results" aria-live="polite">
-      <h2 className="results__title">
-        {single ? vi.result.heading : vi.result.headingMany(results.length)}
-      </h2>
+      <h2 className="results__title">{single ? vi.result.heading : vi.result.headingMany(results.length)}</h2>
       {single ? (
         <FoodCard food={results[0].food} isNew={results[0].isNew} size="lg" />
       ) : (

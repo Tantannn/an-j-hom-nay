@@ -9,3 +9,8 @@ export function slugify(input: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }
+
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase()
+
+/** Tìm không phân biệt hoa thường và dấu ("pho" khớp "Phở"). Chuỗi rỗng khớp tất cả. */
+export const matchesQuery = (text: string, query: string): boolean => fold(text).includes(fold(query.trim()))

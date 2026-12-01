@@ -1,4 +1,5 @@
 import { vi } from '@/i18n'
+import { ConfettiBurst } from '@/features/gacha/components/celebration'
 import { DishBrowser } from '@/features/gacha/components/browser'
 import { FilterBar } from '@/features/gacha/components/FilterBar'
 import { HistoryPanel } from '@/features/gacha/components/HistoryPanel'
@@ -8,6 +9,7 @@ import { ResultGrid } from '@/features/gacha/components/ResultGrid'
 import { FOODS } from '@/features/gacha/data'
 import { useFoodFilter } from '@/features/gacha/hooks/useFoodFilter'
 import { useGacha } from '@/features/gacha/hooks/useGacha'
+import { bestOf } from '@/features/gacha/services/gachaMath'
 import { countByCategory, filterFoods, normalizeFilter } from '@/features/gacha/services/filter'
 import '@/features/gacha/gacha.css'
 
@@ -20,6 +22,7 @@ export const GachaMachine = () => {
   const pool = filterFoods(FOODS, filter)
   const categoryCounts = countByCategory(FOODS, filter)
   const gacha = useGacha(pool)
+  const best = bestOf(gacha.results)
 
   return (
     <div className="gacha">
@@ -65,6 +68,8 @@ export const GachaMachine = () => {
       </section>
 
       <ResultGrid results={gacha.results} />
+      {/* key = thời điểm lượt quay → mỗi lượt mới bắn lại; món thường không có pháo. */}
+      {best && <ConfettiBurst key={gacha.history[0]?.at} rarity={best.food.rarity} />}
       <HistoryPanel history={gacha.history} onReset={gacha.reset} />
     </div>
   )

@@ -1,6 +1,5 @@
 import { vi } from '@/i18n'
-import { CELEBRATE_RARITIES, CONFETTI_RARITY } from '@/features/gacha/constants'
-import { Confetti } from '@/features/gacha/components/reel/Confetti'
+import { CELEBRATE_RARITIES } from '@/features/gacha/constants'
 import { ReelTrail } from '@/features/gacha/components/reel/ReelTrail'
 import { ReelStrip } from '@/features/gacha/components/reel/ReelStrip'
 import { useReel } from '@/features/gacha/hooks/useReel'
@@ -55,7 +54,6 @@ export const Reel = ({ pool, target, results }: ReelProps) => {
         className={`reel reel--done rarity--${best.food.rarity} ${celebrate ? 'reel--celebrate' : ''}`}
         role="status"
       >
-        {best.food.rarity === CONFETTI_RARITY && <Confetti />}
         <ReelTrail locked={trail} />
         <span className="reel__emoji" aria-hidden="true">
           {best.food.emoji}

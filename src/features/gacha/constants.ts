@@ -24,9 +24,8 @@ export const HISTORY_LIMIT = 60
 export const SAVE_KEY = 'an-gi-hom-nay:v1'
 export const SOUND_MUTED_KEY = 'an-gi-hom-nay:muted'
 
-/** Độ hiếm được "ăn mừng": máy rung + loé sáng; riêng CONFETTI_RARITY có thêm pháo giấy. */
+/** Độ hiếm được "ăn mừng": máy rung + loé sáng. */
 export const CELEBRATE_RARITIES: readonly Rarity[] = ['su-thi', 'huyen-thoai']
-export const CONFETTI_RARITY: Rarity = 'huyen-thoai'
 /** Tiếng tick gần nhau hơn mức này bị gộp (đầu dải quay rất nhanh). */
 export const TICK_MIN_GAP_MS = 35
 

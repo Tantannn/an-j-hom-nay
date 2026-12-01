@@ -1,0 +1,100 @@
+/* Pháo giấy phủ toàn màn hình, không chặn thao tác. Mỗi mảnh bắn từ (--ox, --oy) văng tới (--bx, --by) rồi rơi. */
+.confetti-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-burst__flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--rarity) 55%, transparent) 0%,
+    color-mix(in srgb, var(--rarity) 20%, transparent) 45%,
+    transparent 75%
+  );
+}
+
+.confetti-burst__piece {
+  position: absolute;
+  top: var(--oy);
+  left: var(--ox);
+  width: var(--size);
+  height: calc(var(--size) * 1.4);
+  border-radius: 2px;
+  opacity: 0;
+}
+
+.confetti-burst__piece--circle {
+  height: var(--size);
+  border-radius: 50%;
+}
+
+.confetti-burst__piece--strip {
+  width: calc(var(--size) * 0.45);
+  height: calc(var(--size) * 2.2);
+}
+
+.confetti-burst__piece--star {
+  width: calc(var(--size) * 1.5);
+  height: calc(var(--size) * 1.5);
+  border-radius: 0;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.confetti-burst__piece--red { background: var(--red); }
+.confetti-burst__piece--gold { background: var(--gold); }
+.confetti-burst__piece--hiem { background: var(--rarity-hiem); }
+.confetti-burst__piece--su-thi { background: var(--rarity-su-thi); }
+.confetti-burst__piece--huyen-thoai { background: var(--rarity-huyen-thoai); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .confetti-burst__piece {
+    animation:
+      confetti-burst var(--dur) cubic-bezier(0.2, 0.7, 0.4, 1) var(--delay) forwards,
+      confetti-flutter 0.6s ease-in-out var(--delay) infinite alternate;
+  }
+
+  /* Sao không lật mà xoay + lấp lánh. */
+  .confetti-burst__piece--star {
+    animation:
+      confetti-burst var(--dur) cubic-bezier(0.2, 0.7, 0.4, 1) var(--delay) forwards,
+      confetti-twinkle 0.4s ease-in-out var(--delay) infinite alternate;
+  }
+
+  .confetti-burst__flash--once {
+    animation: confetti-flash 0.9s ease-out;
+  }
+
+  .confetti-burst__flash--pulse {
+    animation: confetti-flash 0.8s ease-out 3;
+  }
+}
+
+@keyframes confetti-burst {
+  0% { opacity: 1; translate: 0 0; rotate: 0deg; }
+  18% { opacity: 1; translate: var(--bx) var(--by); rotate: calc(var(--spin) * 0.25); }
+  85% { opacity: 1; }
+  100% { opacity: 0; translate: calc(var(--bx) + var(--dx)) 115vh; rotate: var(--spin); }
+}
+
+/* Lật mặt giấy để trông như đang bay phấp phới. */
+@keyframes confetti-flutter {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.2); }
+}
+
+@keyframes confetti-twinkle {
+  from { transform: scale(1); filter: brightness(1); }
+  to { transform: scale(0.7); filter: brightness(1.6); }
+}
+
+@keyframes confetti-flash {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 0; }
+}

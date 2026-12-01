@@ -21,6 +21,17 @@ export const FoodCard = ({ food, isNew, size, index = 0 }: FoodCardProps) => {
   const stars = rankOf(food.rarity) + 1
   const verb = vi.result.recipeVerb[recipeVerbOf(food.category)]
   const style = { '--i': index } as CSSProperties
+  const maps = { key: 'maps', icon: '📍', label: vi.result.findNearby, href: mapsUrl(food.name) }
+  const recipe = {
+    key: 'recipe',
+    icon: '👩‍🍳',
+    label: vi.result.recipe(verb),
+    href: youtubeSearchUrl(vi.result.recipeQuery(verb, food.name)),
+  }
+  const shopee = { key: 'shopee', icon: '🛵', label: vi.result.orderShopeeFood, href: shopeeFoodUrl(food.name) }
+  const images = { key: 'images', icon: '🖼️', label: vi.result.viewImages, href: imageSearchUrl(food.name) }
+  // Thứ tự cố định cho mọi thẻ để nút luôn nằm cùng chỗ.
+  const links = [maps, shopee, recipe, images]
 
   return (
     <article className={`food-card food-card--${size} rarity--${food.rarity}`} style={style}>
@@ -37,34 +48,15 @@ export const FoodCard = ({ food, isNew, size, index = 0 }: FoodCardProps) => {
       </p>
       {food.homeCook && <span className="food-card__home-cook">🍳 {vi.result.homeCook}</span>}
       {size === 'lg' && <p className="food-card__desc">{food.desc}</p>}
-      <div className={`food-card__links ${food.homeCook ? 'food-card__links--cook-first' : ''}`}>
-        <a className="food-card__link food-card__link--maps" href={mapsUrl(food.name)} target="_blank" rel="noreferrer">
-          📍 {vi.result.findNearby}
-        </a>
-        <a
-          className="food-card__link food-card__link--shopee"
-          href={shopeeFoodUrl(food.name)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          🛵 {vi.result.orderShopeeFood}
-        </a>
-        <a
-          className="food-card__link food-card__link--recipe"
-          href={youtubeSearchUrl(vi.result.recipeQuery(verb, food.name))}
-          target="_blank"
-          rel="noreferrer"
-        >
-          👩‍🍳 {vi.result.recipe(verb)}
-        </a>
-        <a
-          className="food-card__link food-card__link--images"
-          href={imageSearchUrl(food.name)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          🖼️ {vi.result.viewImages}
-        </a>
+      <div className="food-card__links">
+        {links.map((l) => (
+          <a key={l.key} className="food-card__link" href={l.href} target="_blank" rel="noreferrer">
+            <span className="food-card__link-icon" aria-hidden="true">
+              {l.icon}
+            </span>
+            {l.label}
+          </a>
+        ))}
       </div>
     </article>
   )

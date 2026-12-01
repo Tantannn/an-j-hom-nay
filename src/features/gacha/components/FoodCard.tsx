@@ -8,9 +8,7 @@ import {
   shopeeFoodUrl,
   youtubeSearchUrl,
 } from '@/features/gacha/services/links'
-import { useDishPhoto } from '@/features/gacha/hooks/useDishPhoto'
 import type { Food } from '@/features/gacha/types'
-import { DishImage } from './DishImage'
 
 interface FoodCardProps {
   food: Food
@@ -23,12 +21,13 @@ export const FoodCard = ({ food, isNew, size, index = 0 }: FoodCardProps) => {
   const stars = rankOf(food.rarity) + 1
   const verb = vi.result.recipeVerb[recipeVerbOf(food.category)]
   const style = { '--i': index } as CSSProperties
-  const photo = useDishPhoto(food.id)
 
   return (
     <article className={`food-card food-card--${size} rarity--${food.rarity}`} style={style}>
       {isNew && <span className="food-card__new">{vi.result.isNew}</span>}
-      <DishImage key={food.id} food={food} photo={photo} />
+      <span className="food-card__emoji" aria-hidden="true">
+        {food.emoji}
+      </span>
       <p className="food-card__rarity">
         <span aria-label={vi.result.stars(stars)}>{'★'.repeat(stars)}</span> {vi.rarity[food.rarity]}
       </p>

@@ -86,14 +86,6 @@ export interface FoodFilter {
   homeCookOnly: boolean
 }
 
-/** Ảnh món từ Wikimedia Commons, tải sẵn vào `public/dishes/`. */
-export interface DishPhoto {
-  file: string
-  author: string
-  license: string
-  source: string
-}
-
 export interface PullOutcome {
   food: Food
   isNew: boolean

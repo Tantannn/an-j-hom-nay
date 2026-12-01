@@ -118,6 +118,8 @@ export const vi = {
     viewImages: 'Xem ảnh món',
     orderShopeeFood: 'Đặt trên ShopeeFood',
     photoCredit: (author: string, license: string) => `Ảnh: ${author} · ${license}`,
+    showPhoto: '📷 Xem ảnh thật',
+    showEmoji: '↩ Xem emoji',
     homeCook: 'Tự nấu được',
     recipeVerb: { nau: 'nấu', lam: 'làm' },
     recipe: (verb: string) => `Xem cách ${verb}`,

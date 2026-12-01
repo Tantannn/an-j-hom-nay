@@ -28,7 +28,7 @@ export const FoodCard = ({ food, isNew, size, index = 0 }: FoodCardProps) => {
   return (
     <article className={`food-card food-card--${size} rarity--${food.rarity}`} style={style}>
       {isNew && <span className="food-card__new">{vi.result.isNew}</span>}
-      <DishImage food={food} photo={photo} />
+      <DishImage key={food.id} food={food} photo={photo} />
       <p className="food-card__rarity">
         <span aria-label={vi.result.stars(stars)}>{'★'.repeat(stars)}</span> {vi.rarity[food.rarity]}
       </p>
@@ -38,11 +38,6 @@ export const FoodCard = ({ food, isNew, size, index = 0 }: FoodCardProps) => {
       </p>
       {food.homeCook && <span className="food-card__home-cook">🍳 {vi.result.homeCook}</span>}
       {size === 'lg' && <p className="food-card__desc">{food.desc}</p>}
-      {size === 'lg' && photo && (
-        <a className="food-card__credit" href={photo.source} target="_blank" rel="noreferrer">
-          {vi.result.photoCredit(photo.author, photo.license)}
-        </a>
-      )}
       <div className={`food-card__links ${food.homeCook ? 'food-card__links--cook-first' : ''}`}>
         <a className="food-card__link food-card__link--maps" href={mapsUrl(food.name)} target="_blank" rel="noreferrer">
           📍 {vi.result.findNearby}

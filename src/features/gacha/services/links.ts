@@ -10,5 +10,11 @@ export const recipeVerbOf = (category: Category): RecipeVerb =>
 
 export const mapsUrl = (name: string) => `https://www.google.com/maps/search/${encodeURIComponent(name)}`
 
+export const shopeeFoodUrl = (name: string, city = 'ho-chi-minh') =>
+  `https://shopeefood.vn/${city}/food/danh-sach-dia-diem-giao-tan-noi?q=${encodeURIComponent(name)}`
+
+export const imageSearchUrl = (name: string) =>
+  `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name)}`
+
 export const youtubeSearchUrl = (query: string) =>
   `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`

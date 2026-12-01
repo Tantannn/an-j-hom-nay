@@ -1,15 +1,14 @@
 import { useState } from 'react'
-import { photoOf } from '@/features/gacha/data/photos'
-import type { Food } from '@/features/gacha/types'
+import type { DishPhoto, Food } from '@/features/gacha/types'
 
 interface DishImageProps {
   food: Food
+  photo: DishPhoto | undefined
 }
 
 /** Ảnh thật nếu có, không thì (hoặc tải lỗi) dùng emoji. */
-export const DishImage = ({ food }: DishImageProps) => {
+export const DishImage = ({ food, photo }: DishImageProps) => {
   const [failed, setFailed] = useState(false)
-  const photo = photoOf(food.id)
 
   if (!photo || failed) {
     return (

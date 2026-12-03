@@ -3,6 +3,7 @@ import {
   imageSearchUrl,
   mapsUrl,
   recipeVerbOf,
+  searchTermOf,
   shopeeFoodUrl,
   youtubeSearchUrl,
 } from '@/features/gacha/services/links'
@@ -33,5 +34,12 @@ describe('urls', () => {
     expect(youtubeSearchUrl('cách làm chè')).toBe(
       'https://www.youtube.com/results?search_query=c%C3%A1ch%20l%C3%A0m%20ch%C3%A8',
     )
+  })
+})
+
+describe('searchTermOf', () => {
+  it('ưu tiên searchName, không có thì dùng tên', () => {
+    expect(searchTermOf({ name: 'Cơm Biryani', searchName: 'Biryani' })).toBe('Biryani')
+    expect(searchTermOf({ name: 'Huevos Rotos' })).toBe('Huevos Rotos')
   })
 })

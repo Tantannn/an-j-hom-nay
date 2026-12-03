@@ -528,6 +528,16 @@
 }
 
 /* x10 cards: một cột, ghim xuống đáy thẻ để các hàng thẳng nhau */
+.food-card--sm .food-card__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
 .food-card--sm .food-card__links {
   grid-template-columns: 1fr;
   gap: 4px;

@@ -1,0 +1,92 @@
+.shopee-dialog__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.shopee-dialog__field select {
+  padding: 8px 10px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.shopee-dialog__field select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.shopee-dialog__hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.shopee-link {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shopee-link:focus-visible,
+.shopee-dialog__close:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.shopee-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 0;
+  border: 4px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.shopee-dialog::backdrop {
+  background: rgb(20 8 4 / 0.6);
+}
+
+.shopee-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.shopee-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shopee-dialog__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.shopee-dialog__close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.shopee-dialog__go {
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}

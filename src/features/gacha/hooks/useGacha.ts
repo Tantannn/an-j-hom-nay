@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { readJson, writeJson } from '@/lib/storage'
 import { HISTORY_LIMIT, SAVE_KEY, SPIN_MS } from '@/features/gacha/constants'
-import { FOOD_BY_ID } from '@/features/gacha/data'
+import { FOOD_BY_ID, LEGACY_IDS } from '@/features/gacha/data'
 import { bestOf, markNew, pull } from '@/features/gacha/services/gachaMath'
 import { EMPTY_SAVE, parseSave } from '@/features/gacha/services/save'
 import type { Food, HistoryEntry, PullOutcome, SaveState } from '@/features/gacha/types'
 
 const KNOWN_IDS: ReadonlySet<string> = new Set(FOOD_BY_ID.keys())
-const loadSave = (): SaveState => parseSave(readJson(SAVE_KEY), KNOWN_IDS)
+const loadSave = (): SaveState => parseSave(readJson(SAVE_KEY), KNOWN_IDS, LEGACY_IDS)
 
 export function useGacha(pool: readonly Food[]) {
   const timer = useRef<number | null>(null)

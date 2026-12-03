@@ -54,6 +54,8 @@ interface FoodBase {
   category: Category
   rarity: Rarity
   desc: string
+  /** Từ khoá tìm Maps/ShopeeFood/YouTube khi khác tên hiển thị ("Cơm Biryani" → "Biryani"). */
+  searchName?: string
   /** Dễ tự nấu ở nhà. */
   homeCook: boolean
 }

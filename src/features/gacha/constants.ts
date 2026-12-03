@@ -23,6 +23,7 @@ export const REEL_STRIP_LENGTH = 16
 export const HISTORY_LIMIT = 60
 export const SAVE_KEY = 'an-gi-hom-nay:v1'
 export const SOUND_MUTED_KEY = 'an-gi-hom-nay:muted'
+export const LOCATION_KEY = 'an-gi-hom-nay:location'
 
 /** Độ hiếm được "ăn mừng": máy rung + loé sáng. */
 export const CELEBRATE_RARITIES: readonly Rarity[] = ['su-thi', 'huyen-thoai']

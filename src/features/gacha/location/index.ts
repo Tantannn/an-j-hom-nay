@@ -1,0 +1,1 @@
+export { ShopeeFoodLink } from './ShopeeFoodLink'

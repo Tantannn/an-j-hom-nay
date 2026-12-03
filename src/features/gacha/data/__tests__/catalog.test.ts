@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FOODS } from '@/features/gacha/data'
+import { FOOD_BY_ID, FOODS, LEGACY_IDS } from '@/features/gacha/data'
 import { HOME_COOK_NAMES } from '@/features/gacha/data/homeCook'
 
 describe('danh sách món', () => {
@@ -19,5 +19,12 @@ describe('danh sách món', () => {
   it('mọi tên trong danh sách tự nấu đều có thật (bắt lỗi gõ sai)', () => {
     const names = new Set(FOODS.map((f) => f.name))
     expect([...HOME_COOK_NAMES].filter((n) => !names.has(n))).toEqual([])
+  })
+})
+
+describe('LEGACY_IDS', () => {
+  it('id cũ không còn trong catalog, id mới phải tồn tại', () => {
+    expect([...LEGACY_IDS.keys()].filter((id) => FOOD_BY_ID.has(id))).toEqual([])
+    expect([...LEGACY_IDS.values()].filter((id) => !FOOD_BY_ID.has(id))).toEqual([])
   })
 })

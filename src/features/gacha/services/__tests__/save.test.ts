@@ -17,6 +17,11 @@ describe('parseSave', () => {
     }
     expect(parseSave(raw, KNOWN)).toEqual({ pity: 5, collected: ['a'], history: [{ foodId: 'b', at: 1 }] })
   })
+  it('đổi id cũ (món đã đổi tên) sang id mới, kể cả khi trùng sau khi đổi', () => {
+    const legacy = new Map([['old-a', 'a']])
+    const raw = { pity: 0, collected: ['old-a', 'a'], history: [{ foodId: 'old-a', at: 2 }] }
+    expect(parseSave(raw, KNOWN, legacy)).toEqual({ pity: 0, collected: ['a'], history: [{ foodId: 'a', at: 2 }] })
+  })
   it('pity ngoài khoảng về 0', () => {
     expect(parseSave({ pity: PITY_LIMIT }, KNOWN).pity).toBe(0)
     expect(parseSave({ pity: -1 }, KNOWN).pity).toBe(0)

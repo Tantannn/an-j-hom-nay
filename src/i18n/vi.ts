@@ -139,6 +139,20 @@ export const vi = {
     collected: 'Đã quay ra',
     count: (n: number) => `${n} món`,
   },
+  city: {
+    'ho-chi-minh': 'TP. Hồ Chí Minh',
+    'ha-noi': 'Hà Nội',
+    'da-nang': 'Đà Nẵng',
+    'hai-phong': 'Hải Phòng',
+    'can-tho': 'Cần Thơ',
+  },
+  shopee: {
+    title: (food: string) => `Đặt ${food} trên ShopeeFood`,
+    cityLabel: 'Giao ở thành phố',
+    hint: 'ShopeeFood sẽ giao tới địa chỉ bạn đã lưu trong ứng dụng ShopeeFood.',
+    open: (city: string) => `Mở ShopeeFood · ${city}`,
+    close: 'Đóng',
+  },
   error: {
     title: 'Ối! Máy quay bị kẹt rồi.',
     retry: 'Thử lại',
